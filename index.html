@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AWS GameDay Pitch-In | Elevate at Illinois Tech</title>
+<meta name="description" content="Help Illinois Tech students build in the cloud. See what the AWS GameDay with Terraform event needs, then cover a cost, bring or ship an item, or offer something of your own.">
+<meta property="og:title" content="AWS GameDay Pitch-In | Elevate at Illinois Tech">
+<meta property="og:description" content="Friday, March 12, 2027 · About 100 students · Pick an item and pitch in.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#needs">Skip to the needs list</a>
+
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="/" aria-label="AWS GameDay Pitch-In home"><span class="box">ILLINOIS<br>TECH</span><span>Elevate</span></a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#how">How it works</a><a href="#needs">Needs</a><a href="#other">Offer something</a><a href="#wall">Contributors</a><a href="#logistics">Logistics</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="tag mono">event_id: aws-gameday-2027 · status: <span class="ok">accepting pledges</span></p>
+      <h1>Help provision AWS GameDay with Terraform</h1>
+      <p class="lede">About 100 Illinois Tech students will team up to build and defend cloud infrastructure. Pick something on the list below, or offer something of your own.</p>
+      <ul class="meta">
+        <li><b>Fri, March 12, 2027</b><span>Noon to 5 p.m.</span></li>
+        <li><b>Hermann Hall Ballroom</b><span>3241 S Federal St, Chicago</span></li>
+        <li><b>~100 students</b><span>Teams of 5</span></li>
+      </ul>
+    </div>
+    <aside class="console" aria-label="Funding status">
+      <div class="console-head mono"><span class="dot"></span><span class="dot"></span><span class="dot"></span> terraform plan · pitch-in</div>
+      <div class="console-body">
+        <p class="mono dim">covered</p>
+        <p class="big mono"><span id="covered">$0</span><span class="of"> / <span id="goal">$0</span></span></p>
+        <div class="bar" role="progressbar" aria-label="Estimated cost covered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
+        <dl class="stats mono">
+          <div><dt>items covered</dt><dd id="stItems">0 / 0</dd></div>
+          <div><dt>contributors</dt><dd id="stPeople">0</dd></div>
+          <div><dt>pledges</dt><dd id="stPledges">0</dd></div>
+        </dl>
+        <p class="mono plan" id="plan">Loading plan…</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>Pitch in, in under a minute</h2>
+    <ol class="steps">
+      <li><span class="n mono">1</span><div><b>Pick something</b><p>Browse the needs list or use a quick action below.</p></div></li>
+      <li><span class="n mono">2</span><div><b>Choose how you'll help</b><p>Cover the cost, bring it, ship it, or donate something you have.</p></div></li>
+      <li><span class="n mono">3</span><div><b>Submit your pledge</b><p>You'll see next steps right away, and Fred Logan will follow up by email.</p></div></li>
+    </ol>
+    <div class="quick" role="group" aria-label="Quick actions">
+      <button class="qa" data-qa="pay"><span class="mono">$</span>Cover a cost</button>
+      <button class="qa" data-qa="food"><span class="mono">◆</span>Feed the teams</button>
+      <button class="qa" data-qa="ship"><span class="mono">→</span>Ship supplies</button>
+      <button class="qa" data-qa="other"><span class="mono">+</span>Offer something else</button>
+      <button class="qa ghost" data-qa="copy"><span class="mono">⧉</span>Copy shipping address</button>
+      <a class="qa ghost" href="/aws-gameday-2027.ics" download><span class="mono">▦</span>Add to calendar</a>
+      <button class="qa ghost" data-qa="share"><span class="mono">↗</span>Share this page</button>
+    </div>
+    <p class="hint">No money changes hands on this site. For anything you cover, we'll email you the purchase link or how to pay.</p>
+  </div>
+</section>
+
+<section class="band needs" id="needs">
+  <div class="wrap">
+    <div class="needs-head">
+      <h2>What the event needs</h2>
+      <p class="sub">Estimated prices from December 2026. Quantities update live as people pledge.</p>
+    </div>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      <div class="chips" role="group" aria-label="Filter by how you can help" id="mchips"></div>
+      <label class="toggle"><input type="checkbox" id="openOnly"> <span>Still needed only</span></label>
+    </div>
+    <div id="itemList" aria-live="polite"><p class="loading mono">fetching items…</p></div>
+  </div>
+</section>
+
+<section class="band other" id="other">
+  <div class="wrap two">
+    <div>
+      <h2>Have something else to give?</h2>
+      <p class="sub">Tech swag, books, gift cards for prizes, a guest talk, volunteer time on event day: if it helps students, we'd love to hear about it.</p>
+      <ul class="ideas">
+        <li>Company swag or stickers for the prize table</li>
+        <li>Gift cards or tech gadgets as team prizes</li>
+        <li>A short talk or a judge seat from your team</li>
+        <li>Volunteer hours for setup, check-in or cleanup</li>
+      </ul>
+    </div>
+    <form id="otherForm" class="card form" novalidate>
+      <label>What would you like to give? <input id="o_item" name="custom_item" required maxlength="200" placeholder="e.g., 50 AWS stickers, a $50 gift card"></label>
+      <div class="row">
+        <label>Quantity <input id="o_qty" name="quantity" type="number" min="1" max="500" value="1" required inputmode="numeric"></label>
+        <label>Estimated value (optional) <input id="o_val" name="est_value" type="number" min="0" step="1" inputmode="decimal" placeholder="$"></label>
+      </div>
+      <fieldset><legend>How</legend>
+        <label class="radio"><input type="radio" name="method" value="donate" checked> <span><b>Donate it</b> · bring it or ship it to us</span></label>
+        <label class="radio"><input type="radio" name="method" value="pay"> <span><b>Cover the cost</b> · we'll buy it and send you the details</span></label>
+        <label class="radio"><input type="radio" name="method" value="volunteer"> <span><b>Volunteer my time</b> · speaking, judging or event help</span></label>
+      </fieldset>
+      <div class="contact"></div>
+      <button class="btn primary" type="submit">Submit offer</button>
+      <p class="formmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band wall" id="wall">
+  <div class="wrap">
+    <h2>Who's pitching in</h2>
+    <div id="wallList" class="wallgrid" aria-live="polite"><p class="loading mono">loading…</p></div>
+  </div>
+</section>
+
+<section class="band logistics" id="logistics">
+  <div class="wrap grid3">
+    <div class="card">
+      <h3>Ship it</h3>
+      <p>Please ship by <b>Friday, March 5, 2027</b> to:</p>
+      <address id="shipAddr">Illinois Tech Career Services<br>Attn: Fred Logan / AWS GameDay<br>McCormick Tribune Campus Center, Suite 106<br>3201 S State St<br>Chicago, IL 60616</address>
+      <button class="btn small" data-qa="copy">Copy address</button>
+    </div>
+    <div class="card">
+      <h3>Bring it</h3>
+      <p>Drop off at <b>Hermann Hall Ballroom</b>, 3241 S Federal St, Chicago, by <b>11:30 a.m. on Friday, March 12, 2027</b>. Pizza deliveries by 11:45 a.m.</p>
+    </div>
+    <div class="card">
+      <h3>Questions</h3>
+      <p>Email <a href="mailto:elevate@illinoistech.edu">elevate@illinoistech.edu</a> and we'll get right back to you.</p>
+      <p class="small">Students: <a href="https://312.iit.edu/rsvp_boot?id=386181" target="_blank" rel="noopener">RSVP on 312</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Elevate at Illinois Tech</b> · Career Services &amp; Experiential Learning</p>
+    <p class="small">Prices are estimates from December 2026; final costs may vary. Your email and phone are seen only by the event organizer.</p>
+  </div>
+</footer>
+
+<dialog id="pledgeDlg" aria-labelledby="dlgTitle">
+  <form id="pledgeForm" method="dialog" novalidate>
+    <div class="dlg-head">
+      <div><p class="mono dim" id="dlgCat"></p><h3 id="dlgTitle">Pledge</h3><p class="small" id="dlgMeta"></p></div>
+      <button type="button" class="x" aria-label="Close" data-close>×</button>
+    </div>
+    <div class="dlg-body">
+      <fieldset><legend>How will you help?</legend><div id="dlgMethods"></div></fieldset>
+      <label>Quantity <span class="small" id="dlgRemain"></span>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Less">−</button><input id="p_qty" name="quantity" type="number" min="1" max="500" value="1" inputmode="numeric" required><button type="button" data-step="1" aria-label="More">+</button></div>
+      </label>
+      <p class="small est mono" id="dlgEst"></p>
+      <div class="contact"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="pledgeSubmit">Submit pledge</button>
+    </div>
+    <p class="formmsg" role="status"></p>
+  </form>
+  <div id="dlgDone" class="done" hidden></div>
+</dialog>
+
+<template id="contactTpl">
+  <div class="row">
+    <label>First name <input name="first_name" required maxlength="60" autocomplete="given-name"></label>
+    <label>Last name <input name="last_name" required maxlength="60" autocomplete="family-name"></label>
+  </div>
+  <label>Email <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+  <div class="row">
+    <label>Organization (optional) <input name="organization" maxlength="120" autocomplete="organization"></label>
+    <label>Phone (optional) <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+  </div>
+  <label>Note (optional) <textarea name="note" maxlength="1000" rows="2"></textarea></label>
+  <label class="check"><input type="checkbox" name="show_on_wall" checked> <span>Thank me by first name and organization on this page</span></label>
+  <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+</template>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/vendor/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin | AWS GameDay Pitch-In</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="box">ILLINOIS<br>TECH</span><span>Pitch-In admin</span></a>
+    <div><button class="btn small" id="signOut" hidden>Sign out</button></div>
+  </div>
+</header>
+
+<main class="wrap admin-wrap">
+  <section id="login" class="card" style="max-width:460px" hidden>
+    <h2>Organizer sign-in</h2>
+    <p class="small">Only the event organizer's account can see pledges and contact details.</p>
+    <form id="loginForm" class="form" style="background:none;padding:0" novalidate>
+      <label>Email <input id="l_email" type="email" required autocomplete="username"></label>
+      <label>Password <input id="l_pass" type="password" required autocomplete="current-password" minlength="8"></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" type="submit">Sign in</button>
+        <button class="btn" type="button" id="createBtn">First time? Create login</button>
+      </div>
+      <p class="formmsg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="denied" class="card" hidden>
+    <h2>Not authorized</h2>
+    <p>This account isn't an organizer for this event.</p>
+  </section>
+
+  <section id="dash" hidden>
+    <h1 style="font-size:clamp(28px,4vw,40px)">Pledges dashboard</h1>
+    <dl class="kpis" id="kpis"></dl>
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" data-tab="pledges" aria-pressed="true">Pledges</button>
+      <button class="chip" role="tab" data-tab="needs" aria-pressed="false">Still needed</button>
+      <button class="chip" role="tab" data-tab="items" aria-pressed="false">Edit items</button>
+    </div>
+
+    <div data-panel="pledges">
+      <div class="filters">
+        <select id="fItem" aria-label="Filter by item"></select>
+        <select id="fMethod" aria-label="Filter by method"><option value="">All methods</option><option>pay</option><option>bring</option><option>ship</option><option>donate</option><option>volunteer</option></select>
+        <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>pledged</option><option>confirmed</option><option>received</option><option>cancelled</option></select>
+        <input id="fSearch" placeholder="Search name, email, org" aria-label="Search">
+        <button class="btn" id="csvBtn">Download CSV</button>
+      </div>
+      <div class="tbl"><table id="pTable"><thead><tr>
+        <th data-sort="created_at">Date</th><th data-sort="item">Item</th><th data-sort="method">How</th><th data-sort="quantity">Qty</th><th data-sort="est">Est. value</th><th data-sort="name">Name</th><th>Contact</th><th>Note</th><th data-sort="status">Status</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div data-panel="needs" hidden><div class="tbl"><table><thead><tr><th>Item</th><th>Needed</th><th>Pledged</th><th>Left</th><th>Est. cost left</th></tr></thead><tbody id="needBody"></tbody></table></div></div>
+
+    <div data-panel="items" hidden>
+      <p class="small">Edit a row, then press Save. Methods: any of pay, bring, ship (comma separated).</p>
+      <div class="tbl adm-items"><table><thead><tr><th>Sort</th><th>Category</th><th>Name</th><th>Description</th><th>Qty</th><th>Unit $</th><th>Methods</th><th>Example URL</th><th>Active</th><th></th></tr></thead><tbody id="itemBody"></tbody></table></div>
+      <p><button class="btn" id="addItem">+ Add item</button></p>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/vendor/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
