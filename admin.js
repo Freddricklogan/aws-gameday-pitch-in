@@ -30,7 +30,7 @@
     const msg = $('#loginForm .formmsg');
     const email = $('#l_email').value.trim(), password = $('#l_pass').value;
     if (!email || password.length < 8) { msg.textContent = 'Enter your email and a password of at least 8 characters.'; msg.className = 'formmsg err'; return; }
-    const { data, error } = await sb.auth.signUp({ email, password });
+    const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/admin' } });
     if (error) { msg.textContent = 'Could not create login: ' + error.message; msg.className = 'formmsg err'; return; }
     if (!data.session) { msg.textContent = 'Login created. Check your email to confirm, then sign in.'; msg.className = 'formmsg good'; return; }
     gate();
