@@ -10,8 +10,8 @@
     donate:    { label: 'Donate it',      verb: 'donating', help: 'Bring it or ship it to us.' },
     volunteer: { label: 'Volunteer',      verb: 'volunteering', help: "We'll reach out to plan your role." }
   };
-  const ADDRESS = 'Illinois Tech Career Services\nAttn: Fred Logan / AWS GameDay\nMcCormick Tribune Campus Center, Suite 106\n3201 S State St\nChicago, IL 60616';
-  const ADDRESS_HTML = 'Illinois Tech Career Services<br>Attn: Fred Logan / AWS GameDay<br>McCormick Tribune Campus Center, Suite 106<br>3201 S State St<br>Chicago, IL 60616';
+  const ADDRESS = 'Illinois Tech Career Services\nAttn: Fred Logan / Spring 2027 AWS GameDay\nMcCormick Tribune Campus Center, Suite 106\n3201 S State St\nChicago, IL 60616';
+  const ADDRESS_HTML = 'Illinois Tech Career Services<br>Attn: Fred Logan / Spring 2027 AWS GameDay<br>McCormick Tribune Campus Center, Suite 106<br>3201 S State St<br>Chicago, IL 60616';
   const NEXT = {
     pay: `<p><b>Thank you!</b> Fred Logan will email you within two business days with the purchase link or how to pay. Please don't send money before you hear from us.</p>`,
     bring: `<p>Please drop it off at <b>Hermann Hall Ballroom</b>, 3241 S Federal St, Chicago, by <b>11:30 a.m. on Friday, March 12, 2027</b> (pizza deliveries by 11:45 a.m.). We'll confirm by email.</p>`,

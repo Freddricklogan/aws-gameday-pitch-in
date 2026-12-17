@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Elevate at Illinois Tech//AWS GameDay Pitch-In//EN
+PRODID:-//Elevate at Illinois Tech//Spring 2027 AWS GameDay Pitch-In//EN
 CALSCALE:GREGORIAN
 BEGIN:VTIMEZONE
 TZID:America/Chicago
@@ -16,7 +16,7 @@ UID:aws-gameday-2027@elevate.iit.edu
 DTSTAMP:20261217T000000Z
 DTSTART;TZID=America/Chicago:20270312T120000
 DTEND;TZID=America/Chicago:20270312T170000
-SUMMARY:AWS GameDay with Terraform (Illinois Tech)
+SUMMARY:Spring 2027 AWS GameDay (Illinois Tech)
 LOCATION:Hermann Hall Ballroom\, 3241 S Federal St\, Chicago\, IL 60616
 DESCRIPTION:Drop-offs by 11:30 a.m. Questions: elevate@illinoistech.edu
 END:VEVENT

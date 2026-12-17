@@ -1,6 +1,6 @@
-# AWS GameDay Pitch-In
+# Spring 2027 AWS GameDay Pitch-In
 
-A small web app where colleagues, alumni and partners can see what the **AWS GameDay with Terraform** student event (Friday, March 12, 2027, Illinois Tech) needs and pledge to help: cover a cost, bring an item, ship it, or offer something of their own.
+A small web app where colleagues, alumni and partners can see what the **Spring 2027 AWS GameDay** student event (AWS and Terraform challenges; Friday, March 12, 2027, Illinois Tech) needs and pledge to help: cover a cost, bring an item, ship it, or offer something of their own.
 
 **Stack:** static HTML/CSS/JS on Vercel · Supabase (Postgres + Row Level Security + Auth).
 

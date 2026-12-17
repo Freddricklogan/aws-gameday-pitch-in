@@ -75,7 +75,7 @@
   }
   function renderTable() {
     $('#pTable tbody').innerHTML = filtered().map(p => {
-      const subj = encodeURIComponent('AWS GameDay: thank you for your pledge');
+      const subj = encodeURIComponent('Spring 2027 AWS GameDay: thank you for your pledge');
       return `<tr data-id="${esc(p.id)}">
       <td class="mono">${new Date(p.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td>
       <td>${esc(itemName(p.item_id) || ('Other: ' + (p.custom_item || '')))}</td>
