@@ -118,11 +118,11 @@ grant execute on function public.public_pledges() to anon, authenticated;
 -- ---------- Seed: what the event needs (estimates checked Dec 2026) ----------
 insert into public.items (sort_order, category, name, description, qty_needed, unit_price, allowed_methods, example_url)
 select * from (values
- (10,'Prizes and giveaways','Illinois Tech hoodie','Gildan Heavy Blend hoodie from the official Illinois Tech Gear store (made to order).',5,42.00,'{pay}'::text[],'https://bncvirtualmerch.com/illinois-tech'),
- (20,'Prizes and giveaways','Illinois Tech T-shirt','Gildan Softstyle tee. A tee for every student (about 100) is a stretch goal.',10,22.95,'{pay}','https://bncvirtualmerch.com/illinois-tech'),
- (30,'Prizes and giveaways','Illinois Tech drawstring backpack','Oakley Team Issue drawstring backpack.',5,25.95,'{pay}','https://bncvirtualmerch.com/illinois-tech'),
- (40,'Prizes and giveaways','Illinois Tech ceramic mug','15 oz mug from the official store.',5,21.95,'{pay}','https://bncvirtualmerch.com/illinois-tech'),
- (50,'Prizes and giveaways','Illinois Tech spiral notebook','Ruled spiral notebook from the official store.',5,13.50,'{pay}','https://bncvirtualmerch.com/illinois-tech/product/vsp/SP40003'),
+ (10,'Prizes and giveaways','Illinois Tech hoodie','Gildan Heavy Blend hoodie from the official Illinois Tech Gear store (made to order).',5,42.00,'{pay,ship}'::text[],'https://bncvirtualmerch.com/illinois-tech'),
+ (20,'Prizes and giveaways','Illinois Tech T-shirt','Gildan Softstyle tee. A tee for every student (about 100) is a stretch goal.',10,22.95,'{pay,ship}','https://bncvirtualmerch.com/illinois-tech'),
+ (30,'Prizes and giveaways','Illinois Tech drawstring backpack','Oakley Team Issue drawstring backpack.',5,25.95,'{pay,ship}','https://bncvirtualmerch.com/illinois-tech'),
+ (40,'Prizes and giveaways','Illinois Tech ceramic mug','15 oz mug from the official store.',5,21.95,'{pay,ship}','https://bncvirtualmerch.com/illinois-tech'),
+ (50,'Prizes and giveaways','Illinois Tech spiral notebook','Ruled spiral notebook from the official store.',5,13.50,'{pay,ship}','https://bncvirtualmerch.com/illinois-tech/product/vsp/SP40003'),
  (60,'Team awards','Gold medals with neck ribbon (24-pack)','Enough for the top 3 teams (5 students each), plus spares.',1,31.99,'{pay,ship}','https://www.kohls.com/product/prd-6690640/24-pack-gold-medals-for-all-ages-15-participation-awards-153-neck-ribbon.jsp'),
  (70,'Team awards','First-place team trophy','1st Place Champion trophy for the winning team.',1,11.99,'{pay,ship}','https://k2awards.com/products/1st-place-champion-trophy-6126g'),
  (80,'Team awards','Gold cup trophies (12-pack)','4 in. trophies for the teams our alumni judges pick, with spares.',1,14.99,'{pay,bring,ship}','https://www.target.com/p/playbees-plastic-golden-cup-trophy-12-pack-4-inch/-/A-1000148725'),

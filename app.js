@@ -226,7 +226,7 @@
     const done = $('#dlgDone');
     done.innerHTML = `<h3>You're in. Thank you, ${esc(c.first_name)}!</h3>
       <p class="mono small">pledge: ${esc(METHODS[method].label.toLowerCase())} · ${qty} × ${esc(state.current.name)}</p>
-      <div class="next">${NEXT[method]}</div>
+      <div class="next">${state.current.category === 'Prizes and giveaways' && method === 'ship' ? `<p>Order it on the <a href="https://bncvirtualmerch.com/illinois-tech" target="_blank" rel="noopener">Illinois Tech Gear store</a> and enter this shipping address at checkout. Items are made to order, so please order by mid-February.</p>` : ''}${NEXT[method]}</div>
       <p class="small">A copy of these details is always on this page under Logistics. Questions? elevate@illinoistech.edu</p>
       <div class="dlg-foot" style="padding:12px 0 0;border:0"><button type="button" class="btn" data-close>Close</button><button type="button" class="btn primary" data-another>Pledge another item</button></div>`;
     done.hidden = false;
@@ -271,6 +271,7 @@
     if ('reset' in t.dataset) { state.cat = 'All'; state.method = 'any'; state.openOnly = false; $('#openOnly').checked = false; renderChips(); renderItems(); }
     const qa = t.dataset.qa;
     if (qa === 'pay' || qa === 'ship') { state.method = qa; state.cat = 'All'; renderChips(); renderItems(); $('#needs').scrollIntoView(); toast(qa === 'pay' ? 'Showing items you can cover' : 'Showing items you can ship'); }
+    if (qa === 'store') { state.cat = 'Prizes and giveaways'; state.method = 'any'; renderChips(); renderItems(); $('#store').scrollIntoView(); }
     if (qa === 'food') { state.cat = 'Food and drinks'; state.method = 'any'; renderChips(); renderItems(); $('#needs').scrollIntoView(); }
     if (qa === 'other') { $('#other').scrollIntoView(); setTimeout(() => $('#o_item').focus({ preventScroll: true }), 400); }
     if (qa === 'copy') copy(ADDRESS, 'Shipping address copied');
