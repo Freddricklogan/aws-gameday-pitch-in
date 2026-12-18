@@ -6,10 +6,10 @@
  * matched by the Pledge ID column (L).
  *
  * One-time setup:
- *  1. Run setup() once. It makes a private token and prints the link ending to use.
- *  2. Deploy as a web app (execute as you, access: anyone). Approve the Google prompt.
+ *  1. Deploy as a web app (execute as you, access: anyone). Approve the Google prompt.
+ *  2. Run setup() once. It makes a private token and logs the full webhook link.
  *  3. In Supabase, add a database webhook on the pledges table (insert, update, delete)
- *     that POSTs to: <web app URL>?token=<token from step 1>
+ *     that POSTs to that link.
  */
 const SHEET_NAME = 'Pledges';
 const FIRST_ROW = 6;            // data starts under the header in row 5
@@ -21,7 +21,9 @@ function setup() {
   const props = PropertiesService.getScriptProperties();
   let token = props.getProperty('TOKEN');
   if (!token) { token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); props.setProperty('TOKEN', token); }
-  Logger.log('Add this to the end of your web app link: ?token=' + token);
+  const url = ScriptApp.getService().getUrl();
+  if (url) Logger.log('Webhook link for Supabase: ' + url + '?token=' + token);
+  else Logger.log('Deploy as a web app first, then run setup again to get the full webhook link.');
 }
 
 function doPost(e) {
