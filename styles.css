@@ -79,14 +79,14 @@ a{color:var(--red)}a:hover{color:var(--red-d)}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .toggle{display:inline-flex;flex-direction:row;align-items:center;gap:8px;font-size:15px;font-weight:500;cursor:pointer;min-height:40px}
 .toggle input{width:20px;height:20px;accent-color:var(--red)}
-.cat{margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.cat h3{margin:0;font-size:22px}.cat span{font:500 14px var(--mono);color:var(--mut)}
+.cat{margin:26px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.cat h3{margin:0;font-size:22px}.cat span{flex:none;white-space:nowrap;font:500 14px var(--mono);color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .item.done{border-color:#bfe3cd;background:#fbfefc}
 .item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.item h4{margin:0;font-size:19px;line-height:1.25}
-.price{font:700 15px var(--mono);color:var(--ink);white-space:nowrap;background:var(--bg);padding:3px 8px;border-radius:6px}
+.item h4{margin:0;font-size:19px;line-height:1.25;flex:1 1 0;overflow-wrap:anywhere}
+.price{flex:none;font:700 15px var(--mono);color:var(--ink);white-space:nowrap;background:var(--bg);padding:3px 8px;border-radius:6px}
 .desc{margin:0;color:var(--mut);font-size:16px}
 .qty{display:flex;justify-content:space-between;font:500 14px var(--mono);color:var(--mut)}
 .qty b{color:var(--fg)}
@@ -94,7 +94,8 @@ a{color:var(--red)}a:hover{color:var(--red-d)}
 .item.done .pbar i{background:var(--ok)}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font:500 13px var(--mono);border:1px solid #d6d6d3;border-radius:6px;padding:2px 8px;color:#333;background:#fafafa}
-.item-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
+.item-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
+.item-foot .btn{flex:none;white-space:nowrap}
 .ex{font-size:15px}
 .covered{font:600 14px var(--mono);color:var(--ok)}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #cfcfcc;background:#fff;color:var(--fg);font:600 16px var(--sans);cursor:pointer}
