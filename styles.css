@@ -224,9 +224,10 @@ td select{padding:6px 8px;font-size:14px}
 .gold-sub{font-size:18px;font-weight:700;margin:0 0 8px}
 .gold-list li{align-items:center;flex-wrap:wrap}
 .gold-list .gc-name{flex:1 1 auto}
-.gold-cat-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--gold-l);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.gold-cat-btn:hover,.gold-cat-btn:focus-visible{background:#2b2104;color:#fff}
-.gold-cat-btn[aria-pressed=true]{background:#fff;color:var(--ink)}
+.gold-cat-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--gold-d);background:var(--gold-grad);color:var(--ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(143,107,18,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.gold-cat-btn:hover,.gold-cat-btn:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:2px}
+.gold-cat-btn[aria-pressed=true]{background:var(--ink);color:var(--gold-l);border-color:var(--ink)}
+.gold-pick[hidden]{display:none}
 .gold-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-size:18px;font-weight:700;background:#FFF6D6;border:1px solid var(--gold);border-radius:10px;padding:10px 14px}
 .gold-reset{background:none;border:0;padding:0;font:inherit;font-size:16px;font-weight:600;color:var(--gold-d);text-decoration:underline;cursor:pointer}
 @media (max-width:520px){.gold-list li{gap:8px}.gold-cat-btn{width:100%;justify-content:center}}
