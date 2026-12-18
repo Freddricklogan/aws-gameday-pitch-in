@@ -21,6 +21,8 @@
   NEXT.donate = `<p>You can bring it or ship it, whichever is easier.</p>${NEXT.bring}<p>Or ship by <b>Friday, March 5, 2027</b> to:</p><address>${ADDRESS_HTML}</address><button type="button" class="btn small" data-qa="copy">Copy address</button>`;
 
   const FULL_EVENT = 'the entire event';
+  const CAT_SUFFIX = ' (whole category)';
+  const isSponsor = p => !p.item_id && (p.custom_item === FULL_EVENT || String(p.custom_item || '').endsWith(CAT_SUFFIX));
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -29,7 +31,7 @@
   const money0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
   const safeUrl = u => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : null;
 
-  const state = { items: [], pledges: [], cat: 'All', method: 'any', openOnly: false, current: null };
+  const state = { items: [], pledges: [], target: null, cat: 'All', method: 'any', openOnly: false, current: null };
   const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -89,11 +91,23 @@
     if (!fl.hidden) fl.textContent = `${money0(left)} still uncovered`;
     const cats = {};
     for (const i of state.items) cats[i.category] = (cats[i.category] || 0) + i.qty_needed * i.unit_price;
-    $('#fullCats').innerHTML = Object.entries(cats).map(([c, v]) => `<li><span>${esc(c)}</span><b class="mono">${money0(v)}</b></li>`).join('');
-    const sponsors = state.pledges.filter(p => !p.item_id && p.custom_item === FULL_EVENT);
+    state.catTotals = cats;
+    $('#fullCats').innerHTML = Object.entries(cats).map(([c, v]) => `<li><span class="gc-name">${esc(c)}</span><b class="mono">${money0(v)}</b><button type="button" class="gold-cat-btn" data-cover="${esc(c)}" aria-label="Cover all of ${esc(c)}, ${money0(v)}"><span aria-hidden="true">★</span> Cover this</button></li>`).join('');
+    renderTarget();
+    const sponsors = state.pledges.filter(isSponsor);
     const th = $('#fullThanks');
     th.hidden = !sponsors.length;
-    if (sponsors.length) th.innerHTML = `★ Pledged by ${sponsors.map(p => esc(p.display_name || 'Anonymous') + (p.organization ? ` · ${esc(p.organization)}` : '')).join(', ')}. Thank you!`;
+    if (sponsors.length) th.innerHTML = `★ Pledged by ${sponsors.map(p => esc(p.display_name || 'Anonymous') + (p.organization ? ` · ${esc(p.organization)}` : '') + (p.custom_item === FULL_EVENT ? '' : ` (${esc(p.custom_item.slice(0, -CAT_SUFFIX.length))})`)).join(', ')}. Thank you!`;
+  }
+
+  function targetLabel() { return state.target ? `Cover ${state.target}` : 'Cover the entire event'; }
+  function renderTarget() {
+    const t = state.target, amt = t ? (state.catTotals || {})[t] : null;
+    $('#fullHead').textContent = t ? 'Pledge one whole category' : 'Pledge the full event';
+    $('#fullPick').hidden = !t;
+    if (t) $('#fullPickTxt').textContent = `${t}: ${money0(amt)}`;
+    $('#fullSubmit').textContent = targetLabel();
+    $$('#fullCats [data-cover]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cover === t)));
   }
 
   function renderChips() {
@@ -146,7 +160,7 @@
       const who = esc(p.display_name || 'Anonymous') + (p.organization ? ` · ${esc(p.organization)}` : '');
       const qty = p.item_id ? `${p.quantity} × ` : (p.quantity > 1 ? `${p.quantity} × ` : '');
       const d = new Date(p.created_at);
-      const gold = !p.item_id && p.custom_item === FULL_EVENT ? ' gold' : '';
+      const gold = isSponsor(p) ? ' gold' : '';
       return `<div class="w${gold}"><b>${who}</b><span>${esc(verb)} ${esc(qty)}${esc(what)}</span><time datetime="${esc(p.created_at)}">${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</time></div>`;
     }).join('');
   }
@@ -283,6 +297,14 @@
 
   // full-event sponsor form
   mountContact($('#fullForm .contact'));
+  $('#fullCats').addEventListener('click', e => {
+    const b = e.target.closest('[data-cover]'); if (!b) return;
+    state.target = b.dataset.cover; renderTarget();
+    $('#fullForm .formmsg').textContent = '';
+    $('#fullForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#fullForm input')?.focus({ preventScroll: true });
+  });
+  $('#fullReset').addEventListener('click', () => { state.target = null; renderTarget(); });
   $('#fullForm').addEventListener('submit', async e => {
     e.preventDefault();
     const form = e.currentTarget, msg = form.querySelector('.formmsg');
@@ -290,9 +312,10 @@
     const bad = validate(form, c);
     if (bad.length) { msg.textContent = 'Please add ' + bad.join(', ') + '.'; msg.className = 'formmsg err'; return; }
     const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
-    const est = state.goal ? Math.min(99999, +state.goal.toFixed(2)) : null;
-    const r = await submitPledge({ item_id: null, custom_item: FULL_EVENT, method: 'pay', quantity: 1, est_value: est }, c);
-    btn.disabled = false; btn.textContent = 'Cover the entire event';
+    const t = state.target, total = t ? (state.catTotals || {})[t] : state.goal;
+    const est = total ? Math.min(99999, +total.toFixed(2)) : null;
+    const r = await submitPledge({ item_id: null, custom_item: t ? t + CAT_SUFFIX : FULL_EVENT, method: 'pay', quantity: 1, est_value: est }, c);
+    btn.disabled = false; btn.textContent = targetLabel();
     if (!r.ok) { msg.textContent = friendly(r.error); msg.className = 'formmsg err'; return; }
     msg.textContent = `Thank you, ${c.first_name}! Fred Logan will email you within two business days with the purchase plan or how to pay.`;
     msg.className = 'formmsg good';
