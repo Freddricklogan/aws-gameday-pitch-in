@@ -7,13 +7,15 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const S = { items: [], pledges: [], sort: 'created_at', dir: -1, armed: null };
-  const show = id => ['login', 'denied', 'dash'].forEach(x => { $('#' + x).hidden = x !== id; });
+  const show = id => ['login', 'reset', 'denied', 'dash'].forEach(x => { $('#' + x).hidden = x !== id; });
+  let recovering = /type=recovery/.test(location.hash) || new URLSearchParams(location.search).has('reset');
   const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2600); };
 
   async function gate() {
     const { data } = await sb.auth.getSession();
     $('#signOut').hidden = !data.session;
     if (!data.session) return show('login');
+    if (recovering) return show('reset');
     const { data: ok } = await sb.rpc('is_admin');
     if (!ok) return show('denied');
     show('dash'); await load();
@@ -36,6 +38,23 @@
     gate();
   });
   $('#signOut').addEventListener('click', async () => { await sb.auth.signOut(); gate(); });
+  $('#forgotBtn').addEventListener('click', async () => {
+    const msg = $('#loginForm .formmsg');
+    const email = $('#l_email').value.trim();
+    if (!email) { msg.textContent = 'Enter your email first, then press Forgot password.'; msg.className = 'formmsg err'; return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin?reset=1' });
+    if (error) { msg.textContent = 'Could not send the reset email: ' + error.message; msg.className = 'formmsg err'; return; }
+    msg.textContent = 'If that email has a login, a reset link is on its way. Open it on this device.'; msg.className = 'formmsg good';
+  });
+  $('#resetForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#resetForm .formmsg'), a = $('#r_pass').value, b = $('#r_pass2').value;
+    if (a.length < 8) { msg.textContent = 'Use at least 8 characters.'; msg.className = 'formmsg err'; return; }
+    if (a !== b) { msg.textContent = 'The two passwords do not match.'; msg.className = 'formmsg err'; return; }
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) { msg.textContent = 'Could not save: ' + error.message; msg.className = 'formmsg err'; return; }
+    recovering = false; history.replaceState(null, '', location.pathname); toast('Password saved'); gate();
+  });
 
   async function load() {
     const [it, pl] = await Promise.all([
@@ -50,7 +69,7 @@
   const est = p => p.est_value != null ? Number(p.est_value) : (p.item_id ? p.quantity * (S.items.find(i => i.id === p.item_id)?.unit_price || 0) : 0);
   const live = () => S.pledges.filter(p => p.status !== 'cancelled');
 
-  function renderAll() { renderKpis(); renderFilters(); renderTable(); renderNeeds(); renderItems(); }
+  function renderAll() { renderKpis(); renderFilters(); renderTable(); renderNeeds(); renderItems(); renderBudget(); }
 
   function renderKpis() {
     const L = live();
@@ -143,7 +162,7 @@
       const { error } = await sb.from('pledges').update({ status: e.target.value }).eq('id', id);
       if (error) return toast(error.message);
       const p = S.pledges.find(x => x.id === id); if (p) p.status = e.target.value;
-      toast('Status updated'); renderKpis(); renderNeeds();
+      toast('Status updated'); renderKpis(); renderNeeds(); renderBudget();
     }
     if (e.target.matches('#fItem,#fMethod,#fStatus')) renderTable();
   });
@@ -163,6 +182,67 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
-  sb.auth.onAuthStateChange(() => {});
+
+  // ---------- budget (admin only) ----------
+  // Money is added up in whole cents so every line and total agrees to the cent.
+  const cents = (q, p) => Math.round(Number(q || 0) * Math.round(Number(p || 0) * 100));
+  const fmtC = c => money(c / 100);
+  const BX_KEY = 'pitchin-budget-extras';
+  const BX_DEFAULT = { cushion: 10, pizza: 12, soda: 2, other: 0 };
+  const bx = () => { try { return { ...BX_DEFAULT, ...JSON.parse(localStorage.getItem(BX_KEY) || '{}') }; } catch { return { ...BX_DEFAULT }; } };
+  function fillExtras() { const x = bx(); $('#bxCushion').value = x.cushion; $('#bxPizza').value = x.pizza; $('#bxSoda').value = x.soda; $('#bxOther').value = x.other; }
+  function saveExtras() {
+    const n = (el, d) => { const v = Number($(el).value); return Number.isFinite(v) && v >= 0 ? v : d; };
+    localStorage.setItem(BX_KEY, JSON.stringify({ cushion: n('#bxCushion', 10), pizza: n('#bxPizza', 0), soda: n('#bxSoda', 0), other: n('#bxOther', 0) }));
+    renderBudget();
+  }
+  function renderBudget() {
+    const items = S.items.filter(i => i.active), x = bx();
+    const gotFor = id => live().filter(p => p.item_id === id).reduce((s, p) => s + p.quantity, 0);
+    const cats = [], byCat = {};
+    for (const i of items) { if (!byCat[i.category]) { byCat[i.category] = []; cats.push(i.category); } byCat[i.category].push(i); }
+    let total = 0, covered = 0; const catTotal = {};
+    let rows = '';
+    for (const c of cats) {
+      let ct = 0, cc = 0;
+      rows += `<tr class="bud-cat"><th colspan="6">${esc(c)}</th></tr>`;
+      for (const i of byCat[c]) {
+        const line = cents(i.qty_needed, i.unit_price), got = Math.min(gotFor(i.id), i.qty_needed), cov = cents(got, i.unit_price);
+        ct += line; cc += cov;
+        rows += `<tr><td>${esc(i.name)}</td><td class="mono">${i.qty_needed}</td><td class="mono">${money(i.unit_price)}</td><td class="mono">${fmtC(line)}</td><td class="mono">${fmtC(cov)}</td><td class="mono">${fmtC(line - cov)}</td></tr>`;
+      }
+      catTotal[c] = ct; total += ct; covered += cc;
+      rows += `<tr class="bud-sub"><td>${esc(c)} subtotal</td><td></td><td></td><td class="mono">${fmtC(ct)}</td><td class="mono">${fmtC(cc)}</td><td class="mono">${fmtC(ct - cc)}</td></tr>`;
+    }
+    rows += `<tr class="bud-total"><td>Items on the site (full event)</td><td></td><td></td><td class="mono">${fmtC(total)}</td><td class="mono">${fmtC(covered)}</td><td class="mono">${fmtC(total - covered)}</td></tr>`;
+    $('#budBody').innerHTML = rows || '<tr><td colspan="6" class="small">No active items.</td></tr>';
+
+    const store = (catTotal['Prizes and giveaways'] || 0) + (catTotal['Team awards'] || 0);
+    const cushion = Math.round(store * x.cushion / 100);
+    const other = Math.round(x.other * 100);
+    const noDon = total + cushion + other;
+    const find = re => items.find(i => re.test(i.name));
+    const pz = find(/pizza/i), sd = find(/soda|pop|cola/i);
+    const donated = (pz ? cents(Math.min(x.pizza, pz.qty_needed), pz.unit_price) : 0) + (sd ? cents(Math.min(x.soda, sd.qty_needed), sd.unit_price) : 0);
+    const withAmazon = noDon - donated;
+    const pledged = Math.round(live().reduce((s, p) => s + est(p), 0) * 100);
+    const tr = (a, b, cls = '') => `<tr class="${cls}"><td>${a}</td><td class="mono">${b}</td></tr>`;
+    $('#budTotals').innerHTML =
+      tr('Items on the site', fmtC(total)) +
+      tr(`Shipping and tax cushion (${x.cushion}% of ${fmtC(store)})`, fmtC(cushion)) +
+      (other ? tr('Other costs not on the site', fmtC(other)) : '') +
+      tr('Total with no donations', fmtC(noDon), 'bud-total') +
+      tr(`Amazon donation (${x.pizza} pizzas, ${x.soda} soda cases)`, '(' + fmtC(donated) + ')') +
+      tr('Total if Amazon brings pizza and pop', fmtC(withAmazon), 'bud-sub') +
+      tr('Pledged so far (all pledges, estimated)', fmtC(pledged)) +
+      tr('Still to raise, no donations', fmtC(Math.max(0, noDon - pledged)), 'bud-total');
+    $('#budKpis').innerHTML = [['budget, no donations', fmtC(noDon)], ['with Amazon donation', fmtC(withAmazon)], ['pledged (est.)', fmtC(pledged)], ['still to raise', fmtC(Math.max(0, noDon - pledged))]]
+      .map(([a, b]) => `<div class="kpi"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  }
+  ['#bxCushion', '#bxPizza', '#bxSoda', '#bxOther'].forEach(s => $(s).addEventListener('input', saveExtras));
+  $('#bxReset').addEventListener('click', () => { localStorage.removeItem(BX_KEY); fillExtras(); renderBudget(); });
+  fillExtras();
+
+  sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { recovering = true; show('reset'); } });
   gate();
 })();
