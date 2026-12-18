@@ -126,7 +126,7 @@ select * from (values
  (60,'Team awards','Gold medals with neck ribbon (24-pack)','Enough for the top 3 teams (5 students each), plus spares.',1,31.99,'{pay,ship}','https://www.kohls.com/product/prd-6690640/24-pack-gold-medals-for-all-ages-15-participation-awards-153-neck-ribbon.jsp'),
  (70,'Team awards','First-place team trophy','1st Place Champion trophy for the winning team.',1,11.99,'{pay,ship}','https://k2awards.com/products/1st-place-champion-trophy-6126g'),
  (80,'Team awards','Gold cup trophies (12-pack)','4 in. trophies for the teams our alumni judges pick, with spares.',1,14.99,'{pay,bring,ship}','https://www.target.com/p/playbees-plastic-golden-cup-trophy-12-pack-4-inch/-/A-1000148725'),
- (100,'Team awards','Red certificate holders (50-pack)','For winners and speaker thank-you certificates.',1,32.99,'{pay,bring,ship}','https://www.walmart.com/ip/5648309496'),
+ (100,'Team awards','Red certificate holders (50-pack)','For winners and speaker thank-you certificates.',2,32.99,'{pay,bring,ship}','https://www.walmart.com/ip/5648309496'),
  (110,'Food and drinks','Large pizza','Pepperoni, sausage, cheese or veggie. Bringing pizza means having it delivered to Hermann Hall by 11:45 a.m. on event day; we will confirm details with you.',19,31.58,'{pay,bring}',null),
  (120,'Food and drinks','Boxed sandwich lunch','Wrap, chips, fruit, cookie and water, ordered through campus catering.',24,13.51,'{pay}',null),
  (130,'Food and drinks','Soda, 24-pack of cans','12 oz cans, any brand.',5,10.64,'{pay,bring}','https://www.walmart.com/ip/16504562'),
