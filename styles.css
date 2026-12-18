@@ -25,7 +25,8 @@ a{color:var(--red)}a:hover{color:var(--red-d)}
 .top{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid #222;padding-top:env(safe-area-inset-top)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:17px}
-.brand .box{background:var(--red);color:#fff;font:800 10px/1.05 var(--sans);padding:7px 7px;letter-spacing:.02em}
+.brand .mark{display:block;height:40px;width:auto;aspect-ratio:64/43;flex:none}
+@media (max-width:520px){.brand .mark{height:36px}}
 .brand:hover{color:#fff}
 .topnav{display:flex;gap:4px;overflow-x:auto}
 .topnav a{color:#cfcfcf;text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px;white-space:nowrap}
