@@ -21,7 +21,7 @@
   <div class="wrap topbar">
     <a class="brand" href="/" aria-label="Spring 2027 AWS GameDay Pitch-In home"><span class="box">ILLINOIS<br>TECH</span><span>Elevate</span></a>
     <nav class="topnav" aria-label="Page sections">
-      <a href="#how">How it works</a><a href="#needs">Needs</a><a href="#store">Store prizes</a><a href="#other">Offer something</a><a href="#wall">Contributors</a><a href="#logistics">Logistics</a>
+      <a class="nav-gold" href="#full-event">Cover it all</a><a href="#how">How it works</a><a href="#needs">Needs</a><a href="#store">Store prizes</a><a href="#other">Offer something</a><a href="#wall">Contributors</a><a href="#logistics">Logistics</a>
     </nav>
   </div>
 </header>
@@ -37,6 +37,7 @@
         <li><b>Hermann Hall Ballroom</b><span>3241 S Federal St, Chicago</span></li>
         <li><b>~100 students</b><span>Teams of 5</span></li>
       </ul>
+      <a class="qa gold hero-gold" href="#full-event"><span class="mono">★</span>Cover the entire event</a>
     </div>
     <aside class="console" aria-label="Funding status">
       <div class="console-head mono"><span class="dot"></span><span class="dot"></span><span class="dot"></span> terraform plan · pitch-in</div>
@@ -64,6 +65,7 @@
       <li><span class="n mono">3</span><div><b>Submit your pledge</b><p>You'll see next steps right away, and Fred Logan will follow up by email.</p></div></li>
     </ol>
     <div class="quick" role="group" aria-label="Quick actions">
+      <a class="qa gold" href="#full-event"><span class="mono">★</span>Cover the entire event</a>
       <button class="qa" data-qa="pay"><span class="mono">$</span>Cover a cost</button>
       <button class="qa" data-qa="food"><span class="mono">◆</span>Feed the teams</button>
       <button class="qa" data-qa="store"><span class="mono">★</span>Gift a prize from the store</button>
@@ -77,11 +79,35 @@
   </div>
 </section>
 
+<section class="band full" id="full-event" aria-labelledby="fullTitle">
+  <div class="wrap">
+    <div class="goldbox">
+      <div class="gold-copy">
+        <p class="mono gold-tag">one sponsor · every item · all ~100 students</p>
+        <h2 id="fullTitle">Cover the entire event</h2>
+        <p class="gold-amt"><span class="mono" id="fullAmt">$2,066</span><span class="gold-unit">estimated full cost</span></p>
+        <p class="gold-left mono" id="fullLeft" hidden></p>
+        <p class="gold-lede">One pledge covers every prize, award and meal on the needs list, so the whole Spring 2027 AWS GameDay is fully funded in one step.</p>
+        <ul class="gold-list" id="fullCats"></ul>
+        <p class="gold-note">No money changes hands on this site. Fred Logan will email you within two business days with the purchase plan or how to pay. Please don't send money before you hear from us.</p>
+        <p class="gold-thanks" id="fullThanks" hidden></p>
+      </div>
+      <form id="fullForm" class="card form gold-form" novalidate>
+        <p class="gold-form-head">Pledge the full event</p>
+        <div class="contact"></div>
+        <button class="btn gold-btn" type="submit">Cover the entire event</button>
+        <p class="formmsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="band needs" id="needs">
   <div class="wrap">
     <div class="needs-head">
       <h2>What the event needs</h2>
       <p class="sub">Estimated prices from December 2026. Quantities update live as people pledge.</p>
+      <a class="goldlink" href="#full-event"><span class="mono">★</span>Rather cover everything at once? Sponsor the entire event</a>
     </div>
     <div class="filters">
       <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>

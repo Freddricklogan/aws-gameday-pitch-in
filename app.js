@@ -20,6 +20,8 @@
   };
   NEXT.donate = `<p>You can bring it or ship it, whichever is easier.</p>${NEXT.bring}<p>Or ship by <b>Friday, March 5, 2027</b> to:</p><address>${ADDRESS_HTML}</address><button type="button" class="btn small" data-qa="copy">Copy address</button>`;
 
+  const FULL_EVENT = 'the entire event';
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,7 +57,7 @@
   function pledgedFor(id) { return state.pledges.filter(p => p.item_id === id).reduce((s, p) => s + p.quantity, 0); }
 
   // ---------- render ----------
-  function render() { renderStatus(); renderChips(); renderItems(); renderWall(); }
+  function render() { renderStatus(); renderFull(); renderChips(); renderItems(); renderWall(); }
 
   function renderStatus() {
     let goal = 0, covered = 0, done = 0;
@@ -65,6 +67,7 @@
       covered += got * i.unit_price;
       if (i.qty_needed > 0 && got >= i.qty_needed) done++;
     }
+    state.goal = goal; state.covered = covered;
     const pct = goal ? Math.min(100, Math.round(covered / goal * 100)) : 0;
     $('#covered').textContent = money0(covered);
     $('#goal').textContent = money0(goal);
@@ -76,6 +79,21 @@
     $('#stPledges').textContent = state.pledges.length;
     const open = state.items.length - done;
     $('#plan').innerHTML = `Plan: <span class="add">${open} to add</span>, ${done} covered, ${pct}% funded.`;
+  }
+
+  function renderFull() {
+    const goal = state.goal || 0, left = Math.max(0, goal - (state.covered || 0));
+    if (goal) $('#fullAmt').textContent = money0(goal);
+    const fl = $('#fullLeft');
+    fl.hidden = !(goal && left < goal);
+    if (!fl.hidden) fl.textContent = `${money0(left)} still uncovered`;
+    const cats = {};
+    for (const i of state.items) cats[i.category] = (cats[i.category] || 0) + i.qty_needed * i.unit_price;
+    $('#fullCats').innerHTML = Object.entries(cats).map(([c, v]) => `<li><span>${esc(c)}</span><b class="mono">${money0(v)}</b></li>`).join('');
+    const sponsors = state.pledges.filter(p => !p.item_id && p.custom_item === FULL_EVENT);
+    const th = $('#fullThanks');
+    th.hidden = !sponsors.length;
+    if (sponsors.length) th.innerHTML = `★ Pledged by ${sponsors.map(p => esc(p.display_name || 'Anonymous') + (p.organization ? ` · ${esc(p.organization)}` : '')).join(', ')}. Thank you!`;
   }
 
   function renderChips() {
@@ -128,7 +146,8 @@
       const who = esc(p.display_name || 'Anonymous') + (p.organization ? ` · ${esc(p.organization)}` : '');
       const qty = p.item_id ? `${p.quantity} × ` : (p.quantity > 1 ? `${p.quantity} × ` : '');
       const d = new Date(p.created_at);
-      return `<div class="w"><b>${who}</b><span>${esc(verb)} ${esc(qty)}${esc(what)}</span><time datetime="${esc(p.created_at)}">${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</time></div>`;
+      const gold = !p.item_id && p.custom_item === FULL_EVENT ? ' gold' : '';
+      return `<div class="w${gold}"><b>${who}</b><span>${esc(verb)} ${esc(qty)}${esc(what)}</span><time datetime="${esc(p.created_at)}">${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</time></div>`;
     }).join('');
   }
 
@@ -259,6 +278,24 @@
     msg.textContent = `Thank you, ${c.first_name}! We'll email you within two business days with next steps.`;
     msg.className = 'formmsg good';
     $('#o_item').value = ''; $('#o_qty').value = 1; $('#o_val').value = '';
+    refresh();
+  });
+
+  // full-event sponsor form
+  mountContact($('#fullForm .contact'));
+  $('#fullForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.currentTarget, msg = form.querySelector('.formmsg');
+    const c = readContact(form);
+    const bad = validate(form, c);
+    if (bad.length) { msg.textContent = 'Please add ' + bad.join(', ') + '.'; msg.className = 'formmsg err'; return; }
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
+    const est = state.goal ? Math.min(99999, +state.goal.toFixed(2)) : null;
+    const r = await submitPledge({ item_id: null, custom_item: FULL_EVENT, method: 'pay', quantity: 1, est_value: est }, c);
+    btn.disabled = false; btn.textContent = 'Cover the entire event';
+    if (!r.ok) { msg.textContent = friendly(r.error); msg.className = 'formmsg err'; return; }
+    msg.textContent = `Thank you, ${c.first_name}! Fred Logan will email you within two business days with the purchase plan or how to pay.`;
+    msg.className = 'formmsg good';
     refresh();
   });
 
