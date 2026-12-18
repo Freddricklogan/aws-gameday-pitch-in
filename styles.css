@@ -233,3 +233,12 @@ td select{padding:6px 8px;font-size:14px}
 .gold-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-size:18px;font-weight:700;background:#FFF6D6;border:1px solid var(--gold);border-radius:10px;padding:10px 14px}
 .gold-reset{background:none;border:0;padding:0;font:inherit;font-size:16px;font-weight:600;color:var(--gold-d);text-decoration:underline;cursor:pointer}
 @media (max-width:520px){.gold-list li{gap:8px}.gold-cat-btn{width:100%;justify-content:center}}
+
+/* admin budget */
+.budget td.mono,.budget th:not(:first-child){text-align:right}
+.budget .bud-cat th{background:var(--ink);color:#fff;text-align:left;font-size:15px}
+.budget .bud-sub td{background:#EAEAEA;font-weight:700}
+.budget .bud-total td{font-weight:800;border-top:2px solid var(--red)}
+.budget .bud-total td.mono{color:var(--red)}
+.bud-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:end;margin:8px 0 16px}
+.bud-extras label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}

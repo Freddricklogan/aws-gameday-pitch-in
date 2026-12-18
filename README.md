@@ -22,3 +22,9 @@ A small web app where colleagues, alumni and partners can see what the **Spring 
 3. Deploy the folder to Vercel (no build step).
 
 The anon key is safe to publish; access is enforced by Row Level Security.
+
+## Pledges to the budget sheet
+`integrations/pledges-to-sheet.gs` copies each new pledge, status change or delete into the Pledges tab of the event budget sheet, matched by Pledge ID. It runs as an Apps Script web app inside that sheet and is called by a Supabase database webhook on the `pledges` table. Setup steps are at the top of the file. Pledges made before the webhook was added can be brought in with Download CSV on the admin page.
+
+## Admin budget
+The admin page's Budget tab is built from the same `items` rows as Edit items, with category subtotals, pledged and still-needed amounts, and the extra lines from the budget sheet (shipping and tax cushion, Amazon donation, other costs). Those extra lines are saved in the browser where they were set.
