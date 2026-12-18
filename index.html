@@ -88,14 +88,16 @@
         <p class="gold-amt"><span class="mono" id="fullAmt">$2,066</span><span class="gold-unit">estimated full cost</span></p>
         <p class="gold-left mono" id="fullLeft" hidden></p>
         <p class="gold-lede">One pledge covers every prize, award and meal on the needs list, so the whole Spring 2027 AWS GameDay is fully funded in one step.</p>
+        <p class="gold-sub">Or cover one whole category:</p>
         <ul class="gold-list" id="fullCats"></ul>
         <p class="gold-note">No money changes hands on this site. Fred Logan will email you within two business days with the purchase plan or how to pay. Please don't send money before you hear from us.</p>
         <p class="gold-thanks" id="fullThanks" hidden></p>
       </div>
       <form id="fullForm" class="card form gold-form" novalidate>
-        <p class="gold-form-head">Pledge the full event</p>
+        <p class="gold-form-head" id="fullHead">Pledge the full event</p>
+        <p class="gold-pick" id="fullPick" hidden><span id="fullPickTxt"></span> <button type="button" class="gold-reset" id="fullReset">Switch to the entire event</button></p>
         <div class="contact"></div>
-        <button class="btn gold-btn" type="submit">Cover the entire event</button>
+        <button class="btn gold-btn" type="submit" id="fullSubmit">Cover the entire event</button>
         <p class="formmsg" role="status"></p>
       </form>
     </div>
