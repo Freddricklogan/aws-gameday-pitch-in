@@ -28,7 +28,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const money0 = n => '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
+  // Totals are kept in whole cents so every line, category and grand total agrees to the cent.
+  const toCents = (qty, price) => Math.round(Number(qty || 0) * Math.round(Number(price || 0) * 100));
+  const moneyC = c => { c = Math.round(Number(c || 0)); return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }); };
   const safeUrl = u => (typeof u === 'string' && /^https:\/\//i.test(u)) ? u : null;
 
   const state = { items: [], pledges: [], target: null, cat: 'All', method: 'any', openOnly: false, current: null };
@@ -64,15 +66,15 @@
   function renderStatus() {
     let goal = 0, covered = 0, done = 0;
     for (const i of state.items) {
-      const need = i.qty_needed * i.unit_price; goal += need;
+      goal += toCents(i.qty_needed, i.unit_price);
       const got = Math.min(pledgedFor(i.id), i.qty_needed);
-      covered += got * i.unit_price;
+      covered += toCents(got, i.unit_price);
       if (i.qty_needed > 0 && got >= i.qty_needed) done++;
     }
     state.goal = goal; state.covered = covered;
     const pct = goal ? Math.min(100, Math.round(covered / goal * 100)) : 0;
-    $('#covered').textContent = money0(covered);
-    $('#goal').textContent = money0(goal);
+    $('#covered').textContent = moneyC(covered);
+    $('#goal').textContent = moneyC(goal);
     $('#barfill').style.width = pct + '%';
     $('#bar').setAttribute('aria-valuenow', pct);
     $('#stItems').textContent = `${done} / ${state.items.length}`;
@@ -85,14 +87,14 @@
 
   function renderFull() {
     const goal = state.goal || 0, left = Math.max(0, goal - (state.covered || 0));
-    if (goal) $('#fullAmt').textContent = money0(goal);
+    $('#fullAmt').textContent = goal ? moneyC(goal) : '…';
     const fl = $('#fullLeft');
     fl.hidden = !(goal && left < goal);
-    if (!fl.hidden) fl.textContent = `${money0(left)} still uncovered`;
+    if (!fl.hidden) fl.textContent = `${moneyC(left)} still uncovered`;
     const cats = {};
-    for (const i of state.items) cats[i.category] = (cats[i.category] || 0) + i.qty_needed * i.unit_price;
+    for (const i of state.items) cats[i.category] = (cats[i.category] || 0) + toCents(i.qty_needed, i.unit_price);
     state.catTotals = cats;
-    $('#fullCats').innerHTML = Object.entries(cats).map(([c, v]) => `<li><span class="gc-name">${esc(c)}</span><b class="mono">${money0(v)}</b><button type="button" class="gold-cat-btn" data-cover="${esc(c)}" aria-label="Cover all of ${esc(c)}, ${money0(v)}"><span aria-hidden="true">★</span> Cover this</button></li>`).join('');
+    $('#fullCats').innerHTML = Object.entries(cats).map(([c, v]) => `<li><span class="gc-name">${esc(c)}</span><b class="mono">${moneyC(v)}</b><button type="button" class="gold-cat-btn" data-cover="${esc(c)}" aria-label="Cover all of ${esc(c)}, ${moneyC(v)}"><span aria-hidden="true">★</span> Cover this</button></li>`).join('');
     renderTarget();
     const sponsors = state.pledges.filter(isSponsor);
     const th = $('#fullThanks');
@@ -105,7 +107,7 @@
     const t = state.target, amt = t ? (state.catTotals || {})[t] : null;
     $('#fullHead').textContent = t ? 'Pledge one whole category' : 'Pledge the full event';
     $('#fullPick').hidden = !t;
-    if (t) $('#fullPickTxt').textContent = `${t}: ${money0(amt)}`;
+    if (t) $('#fullPickTxt').textContent = `${t}: ${moneyC(amt)}`;
     $('#fullSubmit').textContent = targetLabel();
     $$('#fullCats [data-cover]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cover === t)));
   }
@@ -235,7 +237,7 @@
   function updEst() {
     const i = state.current; if (!i) return;
     const n = Math.max(1, parseInt($('#p_qty').value || '1', 10));
-    $('#dlgEst').textContent = `≈ ${money(n * i.unit_price)} estimated value`;
+    $('#dlgEst').textContent = `≈ ${moneyC(toCents(n, i.unit_price))} estimated value`;
   }
   $('#p_qty').addEventListener('input', updEst);
   $$('[data-step]').forEach(b => b.addEventListener('click', () => {
@@ -252,7 +254,7 @@
     if (bad.length) { msg.textContent = 'Please add ' + bad.join(', ') + '.'; msg.className = 'formmsg err'; return; }
     const method = form.querySelector('[name=method]:checked')?.value || 'pay';
     const btn = $('#pledgeSubmit'); btn.disabled = true; btn.textContent = 'Saving…';
-    const r = await submitPledge({ item_id: state.current.id, method, quantity: qty, est_value: +(qty * state.current.unit_price).toFixed(2) }, c);
+    const r = await submitPledge({ item_id: state.current.id, method, quantity: qty, est_value: toCents(qty, state.current.unit_price) / 100 }, c);
     btn.textContent = 'Submit pledge';
     if (!r.ok) { btn.disabled = false; msg.textContent = friendly(r.error); msg.className = 'formmsg err'; return; }
     form.hidden = true;
@@ -313,7 +315,7 @@
     if (bad.length) { msg.textContent = 'Please add ' + bad.join(', ') + '.'; msg.className = 'formmsg err'; return; }
     const btn = form.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
     const t = state.target, total = t ? (state.catTotals || {})[t] : state.goal;
-    const est = total ? Math.min(99999, +total.toFixed(2)) : null;
+    const est = total ? Math.min(99999, total / 100) : null;
     const r = await submitPledge({ item_id: null, custom_item: t ? t + CAT_SUFFIX : FULL_EVENT, method: 'pay', quantity: 1, est_value: est }, c);
     btn.disabled = false; btn.textContent = targetLabel();
     if (!r.ok) { msg.textContent = friendly(r.error); msg.className = 'formmsg err'; return; }
